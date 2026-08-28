@@ -1,0 +1,28 @@
+id: order_status_query
+name: 订单状态查询
+description: 收集订单号并从 edu-data 查询实时订单及支付状态。
+steps:
+  - id: start
+    type: start
+    next: collect_order_no
+  - id: collect_order_no
+    type: collect
+    slot_name: order_no
+    response:
+      text: 请选择下方“我的订单”中的一项；也可以直接输入完整订单号。
+    next: lookup_order_status
+  - id: lookup_order_status
+    type: action
+    action: action_lookup_order_status
+    next: show_order_status
+  - id: show_order_status
+    type: action
+    action: action_response
+    args:
+      text: >-
+        订单 {{ slots.order_no }} 当前状态为 {{ slots.order_status }}，
+        应付金额 {{ slots.payable_amount }} 元，支付状态 {{ slots.payment_status }}，
+        支付时间：{{ slots.paid_at }}。
+    next: end
+  - id: end
+    type: end

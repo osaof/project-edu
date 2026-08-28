@@ -1,0 +1,37 @@
+id: refund_application
+name: 退款申请
+description: 收集订单、退款原因和类型后，通过 edu-data 创建退款申请。
+steps:
+  - id: start
+    type: start
+    next: collect_order_no
+  - id: collect_order_no
+    type: collect
+    slot_name: order_no
+    response:
+      text: 请选择下方“我的订单”中需要退款的课程订单。
+    next: collect_refund_reason
+  - id: collect_refund_reason
+    type: collect
+    slot_name: refund_reason
+    response:
+      text: 请说明退款原因。
+    next: collect_refund_type
+  - id: collect_refund_type
+    type: collect
+    slot_name: refund_type
+    response:
+      text: 请选择退款类型：个人原因、课程不满意、时间冲突或重复购买。
+    next: create_refund
+  - id: create_refund
+    type: action
+    action: action_create_refund
+    next: show_result
+  - id: show_result
+    type: action
+    action: action_response
+    args:
+      text: 退款申请已提交，退款单号 {{ slots.refund_no }}，当前状态 {{ slots.refund_status }}。
+    next: end
+  - id: end
+    type: end

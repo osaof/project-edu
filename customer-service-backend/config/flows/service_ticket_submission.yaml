@@ -1,0 +1,37 @@
+id: service_ticket_submission
+name: 服务工单提交
+description: 收集工单类型、关联订单和问题描述后创建服务工单。
+steps:
+  - id: start
+    type: start
+    next: collect_ticket_type
+  - id: collect_ticket_type
+    type: collect
+    slot_name: ticket_type
+    response:
+      text: 请确认工单类型：售后、投诉或退款。
+    next: collect_order_no
+  - id: collect_order_no
+    type: collect
+    slot_name: order_no
+    response:
+      text: 请选择下方“我的订单”中需要关联的课程订单。
+    next: collect_problem
+  - id: collect_problem
+    type: collect
+    slot_name: problem_description
+    response:
+      text: 请详细描述你遇到的问题。
+    next: create_ticket
+  - id: create_ticket
+    type: action
+    action: action_create_service_ticket
+    next: show_result
+  - id: show_result
+    type: action
+    action: action_response
+    args:
+      text: 工单已创建，工单号 {{ slots.ticket_no }}，当前状态 {{ slots.ticket_status }}。客服人员会继续跟进。
+    next: end
+  - id: end
+    type: end

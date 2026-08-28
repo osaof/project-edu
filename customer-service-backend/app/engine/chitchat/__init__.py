@@ -1,0 +1,2 @@
+"""Business-safe chitchat fallback."""
+

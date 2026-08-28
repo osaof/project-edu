@@ -1,0 +1,29 @@
+id: learning_progress_query
+name: 学习进度查询
+description: 收集班次信息并汇总考勤、视频、作业和考试进度。
+steps:
+  - id: start
+    type: start
+    next: collect_cohort
+  - id: collect_cohort
+    type: collect
+    slot_name: cohort_ref
+    response:
+      text: 请选择下方“我的班次”中的一项，我会为你汇总学习进度。
+    next: lookup_progress
+  - id: lookup_progress
+    type: action
+    action: action_lookup_learning_progress
+    next: show_progress
+  - id: show_progress
+    type: action
+    action: action_response
+    args:
+      text: >-
+        {{ slots.cohort_name }}的学习情况：出勤 {{ slots.attendance.presentCount }}/{{ slots.attendance.totalSessions }}，
+        视频完成 {{ slots.video.completedVideos }}/{{ slots.video.totalVideos }}，
+        作业提交 {{ slots.homework.submittedCount }}/{{ slots.homework.totalHomeworks }}，
+        考试参加 {{ slots.exam.submittedCount }}/{{ slots.exam.totalExams }}。
+    next: end
+  - id: end
+    type: end

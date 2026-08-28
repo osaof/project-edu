@@ -1,0 +1,34 @@
+[project]
+name = "edu-customer-service-backend"
+version = "0.1.0"
+description = "Async AI customer-service backend for the education domain"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "aiomysql>=0.2.0",
+  "aiosqlite>=0.20.0",
+  "fastapi>=0.115.0",
+  "httpx>=0.28.0",
+  "jinja2>=3.1.0",
+  "langchain-openai>=0.3.0",
+  "pydantic>=2.10.0",
+  "pydantic-settings>=2.7.0",
+  "pyyaml>=6.0.0",
+  "sqlalchemy[asyncio]>=2.0.0",
+  "uvicorn>=0.34.0",
+]
+
+[dependency-groups]
+dev = [
+  "pytest>=8.3.0",
+  "pytest-asyncio>=0.25.0",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
